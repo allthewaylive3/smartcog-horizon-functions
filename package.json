@@ -1,0 +1,23 @@
+{
+  "name": "smartcog-horizon-functions",
+  "private": true,
+  "type": "module",
+  "packageManager": "pnpm@10.28.0",
+  "scripts": {
+    "check": "tsc --noEmit",
+    "test": "vitest run",
+    "dev": "wrangler dev",
+    "deploy": "pnpm check && pnpm test && wrangler deploy"
+  },
+  "dependencies": {
+    "@smartcog/shared": "git+https://github.com/allthewaylive3/smartcog-chat-back.git#7d562f40fc8dcb04cf5321090d1d6f52f6b09757&path:/packages/shared",
+    "zod": "4.6.7"
+  },
+  "devDependencies": {
+    "@cloudflare/vitest-plugin": "1.13.1",
+    "@cloudflare/workers-types": "5.20261205.1",
+    "typescript": "6.0.3",
+    "vitest": "5.0.5",
+    "wrangler": "4.177.0"
+  }
+}

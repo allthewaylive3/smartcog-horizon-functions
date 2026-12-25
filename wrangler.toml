@@ -1,0 +1,22 @@
+# The functions Worker: everything SmartCog's assistants can do besides talk. It has no address of its own.
+# The agents Worker reaches its three entrypoints through service bindings, and the dashboard one of them:
+#   ShopService          products, carts, orders and receipts, and hotel rooms
+#   AppointmentService   the companies' Cal.com calendars
+#   default              every other function, which describes itself (src/functions.ts)
+name = "smartcog-horizon-functions"
+main = "src/index.ts"
+compatibility_date = "2026-08-01"
+workers_dev = false
+preview_urls = false
+
+# Secret, set by Eli with `wrangler secret put` (locally in .dev.vars, never in a file in git):
+#   CAL_EU_API_KEY  the Cal.com key, the same one the live bookings Worker has
+
+# The dashboard in smartcog-chat-back owns this database and its migrations. The same id as there.
+[[d1_databases]]
+binding = "DB"
+database_name = "smartcog-db"
+database_id = "00000000-0000-0000-0000-000000000000"
+
+[observability]
+enabled = true
