@@ -1,0 +1,10 @@
+# Packages published less than a day ago are refused, as in the other SmartCog repos.
+minimumReleaseAge: 1440
+# The packages allowed to run their install scripts: allowBuilds for pnpm 11, onlyBuiltDependencies for
+# pnpm 10.
+allowBuilds:
+  esbuild: true
+  workerd: true
+onlyBuiltDependencies:
+  - esbuild
+  - workerd
