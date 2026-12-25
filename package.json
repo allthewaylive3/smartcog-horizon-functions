@@ -10,7 +10,7 @@
     "deploy": "pnpm check && pnpm test && wrangler deploy"
   },
   "dependencies": {
-    "@smartcog/shared": "git+https://github.com/allthewaylive3/smartcog-chat-back.git#5bece7e6d43c0e1ff1cd40355685eb350674cd49&path:/packages/shared",
+    "@smartcog/shared": "git+https://github.com/allthewaylive3/smartcog-chat-back.git#7d562f40fc8dcb04cf5321090d1d6f52f6b09757&path:/packages/shared",
     "zod": "4.6.7"
   },
   "devDependencies": {

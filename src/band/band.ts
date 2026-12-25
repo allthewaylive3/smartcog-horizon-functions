@@ -17,7 +17,7 @@ const one = (what: string) => ({ id: z.string().max(100).optional().describe(`Th
 
 // ===== Concerts =====
 
-const tourSchema = toursProps.shape.events.element.omit({ id: true, priceFrom: true, tickets: true });
+const tourSchema = toursProps.shape.events.element.omit({ id: true, priceFrom: true, ticketOption: true, tickets: true });
 
 export const showTours = defineFunction({
   name: "band.show_tours",
@@ -34,7 +34,7 @@ export const showTours = defineFunction({
     if (wanted.length === 0) return { output: id === undefined ? { events: [], hint: "There is no concert coming up. Say so, and offer the music or the videos." } : missing("concert", id) };
 
     const tickets = await readTickets(tools, wanted.flatMap((tour) => (tour.ticketId === null ? [] : [tour.ticketId])));
-    const events = wanted.map((tour) => ({ ...tour, ...(tickets.get(tour.ticketId ?? "") ?? { priceFrom: null, tickets: [] }) }));
+    const events = wanted.map((tour) => ({ ...tour, ...(tickets.get(tour.ticketId ?? "") ?? { priceFrom: null, ticketOption: null, tickets: [] }) }));
     return { output: { events } satisfies CardProps<"tours"> };
   },
 });
@@ -42,13 +42,14 @@ export const showTours = defineFunction({
 // What the shop sells a ticket for, by the ticket's product.
 async function readTickets({ database, companyId }: FunctionTools, ids: string[]) {
   const [shop, rows] = await Promise.all([getShop(database, companyId), ids.length === 0 ? [] : getProducts(database, companyId, ids)]);
-  const tickets = new Map<string, Pick<CardProps<"tours">["events"][number], "priceFrom" | "tickets">>();
+  const tickets = new Map<string, Pick<CardProps<"tours">["events"][number], "priceFrom" | "ticketOption" | "tickets">>();
   if (shop === null) return tickets;
   for (const row of rows.filter((one) => one.is_available === 1)) {
     const product = toProduct(row, shop.currency);
     const write = (extraMinor: number): string => formatPrice(product.priceMinor + extraMinor, shop.currency);
-    const choices = product.options[0]?.choices.filter((choice) => choice.isAvailable) ?? [];
-    tickets.set(product.id, { priceFrom: write(0), tickets: choices.map(({ value, label, extraMinor }) => ({ value, label, price: write(extraMinor) })) });
+    const option = product.options[0];
+    const choices = option?.choices.filter((choice) => choice.isAvailable) ?? [];
+    tickets.set(product.id, { priceFrom: write(0), ticketOption: option?.id ?? null, tickets: choices.map(({ value, label, extraMinor }) => ({ value, label, price: write(extraMinor) })) });
   }
   return tickets;
 }

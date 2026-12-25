@@ -123,7 +123,7 @@ describe("the band", () => {
 
     const all = await call("band.show_tours");
     expect(all.events.map((event: any) => event.id)).toEqual(["soon", "late"]);
-    expect(all.events[0]).toMatchObject({ priceFrom: "$75.00", tickets: [{ value: "ga", price: "$75.00" }, { value: "vip", label: "VIP", price: "$250.00" }] });
+    expect(all.events[0]).toMatchObject({ priceFrom: "$75.00", ticketOption: "ticket_type", tickets: [{ value: "ga", price: "$75.00" }, { value: "vip", label: "VIP", price: "$250.00" }] });
     expect(all.events[1]).toMatchObject({ priceFrom: null, tickets: [] });
     expect(CARD_PROPS.tours.safeParse(all).success).toBe(true);
     expect((await call("band.show_tours", { id: "gone" })).events).toHaveLength(1);
